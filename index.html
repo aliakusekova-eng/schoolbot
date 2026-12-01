@@ -2,42 +2,84 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>SchoolBot6 — КГУ «Привольная средняя школа»</title>
+<title>ClassBot 6 — помощник классного руководителя, учащихся и родителей</title>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#eef4ff;color:#1f2937}
-.wrap{max-width:820px;margin:28px auto;padding:16px}.school{text-align:center;color:#475569;margin-bottom:8px}
-.card{background:#fff;border-radius:22px;box-shadow:0 12px 35px #0002;overflow:hidden}
-.header{text-align:center;padding:22px;border-bottom:1px solid #e5e7eb}.header h1{margin:0;font-size:32px}.header p{color:#64748b}
-.buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;padding:16px;background:#f8fafc}
-button{border:0;border-radius:14px;padding:12px 10px;font-size:15px;cursor:pointer;background:#fff;box-shadow:0 2px 8px #0001}
-#messages{height:360px;overflow-y:auto;padding:18px}.msg{max-width:82%;padding:11px 13px;border-radius:15px;margin:8px 0;line-height:1.4;white-space:pre-line}
-.bot{background:#eaf4ff}.user{background:#e9f9ef;margin-left:auto}.inputRow{display:flex;gap:8px;padding:15px;border-top:1px solid #e5e7eb}
-input{flex:1;border:1px solid #cbd5e1;border-radius:13px;padding:13px;font-size:16px}.send{background:#2563eb;color:#fff;padding:12px 18px}
-.footer{text-align:center;padding:0 10px 16px;color:#94a3b8;font-size:12px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,system-ui,sans-serif;color:#23304a;background:radial-gradient(circle at 15% 5%,#e1fff3,transparent 38%),radial-gradient(circle at 95% 25%,#fff0dc,transparent 35%),linear-gradient(145deg,#f8fcff,#fff9f2 55%,#f5f1ff);min-height:100vh}
+.wrap{max-width:1100px;margin:0 auto;padding:22px 16px 40px}.school{text-align:center;color:#596b80;font-size:13px;margin-bottom:12px}
+.card{background:rgba(255,255,255,.91);border:1px solid #fff;border-radius:28px;box-shadow:0 25px 60px #45577920;overflow:hidden;backdrop-filter:blur(14px)}
+.header{padding:34px 26px;text-align:center;color:#fff;background:linear-gradient(125deg,#0c9d9a,#357ac9 48%,#9362d9);position:relative;overflow:hidden}
+.header:before,.header:after{content:'';position:absolute;border-radius:50%;background:#ffffff19}.header:before{width:240px;height:240px;top:-160px;left:-50px}.header:after{width:250px;height:250px;right:-90px;bottom:-195px}
+.header h1{position:relative;margin:0;font-size:clamp(32px,5vw,46px);letter-spacing:.5px;text-shadow:0 3px 15px #10275b44}.header p{position:relative;color:#fff;font-size:16px;margin:9px 0 0}
+.section-label{padding:21px 22px 0;font-weight:800;font-size:18px;color:#273b6e}
+.buttons{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;padding:18px 22px 26px;background:transparent}
+.buttons button{--pale:#d9f0ff;--edge:#83c3eb;--shade:#358bc7;position:relative;isolation:isolate;min-height:116px;border:1px solid #ffffffde;border-radius:23px;padding:18px 14px;font-size:16px;font-weight:800;cursor:pointer;color:#26345b;text-align:center;background:linear-gradient(150deg,#fff 0%,var(--pale) 100%);box-shadow:0 10px 0 var(--edge),0 18px 23px #334a7628,inset 0 2px 2px #fff;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.buttons button:nth-child(9n+1){--pale:#ccefff;--edge:#7cbde6;--shade:#288fce}
+.buttons button:nth-child(9n+2){--pale:#f0dcff;--edge:#c3a0e5;--shade:#9656c9}
+.buttons button:nth-child(9n+3){--pale:#d2f9e7;--edge:#86d8b1;--shade:#22a879}
+.buttons button:nth-child(9n+4){--pale:#ffe1c8;--edge:#f0b27e;--shade:#e28b36}
+.buttons button:nth-child(9n+5){--pale:#fff1b9;--edge:#e5cc78;--shade:#d7ac31}
+.buttons button:nth-child(9n+6){--pale:#ffdbe8;--edge:#e7a4bf;--shade:#d66c95}
+.buttons button:nth-child(9n+7){--pale:#dfe3ff;--edge:#a6b1eb;--shade:#6677d6}
+.buttons button:nth-child(9n+8){--pale:#d2f8f6;--edge:#8bd9d4;--shade:#36aba6}
+.buttons button:nth-child(9n+9){--pale:#f8e2d5;--edge:#deb29d;--shade:#ba8064}
+.buttons button:active{transform:translateY(7px);box-shadow:0 3px 0 var(--edge),0 7px 12px #3850a926}
+.buttons button:focus-visible{outline:3px solid var(--shade);outline-offset:5px}
+.buttons button .emoji{display:block;font-size:33px;margin-bottom:8px;filter:drop-shadow(0 5px 4px #1d31752a)}
+.chat-title{margin:8px 22px 0;font-size:19px;font-weight:800;color:#273b6e}
+#messages{height:340px;overflow-y:auto;padding:18px 22px}.msg{max-width:85%;padding:13px 17px;border-radius:19px;margin:10px 0;line-height:1.55;white-space:pre-line;box-shadow:0 5px 14px #27407512}.bot{background:#e4f6ff}.user{background:#e6f8ed;margin-left:auto}
+.inputRow{display:flex;gap:10px;padding:16px 22px;border-top:1px solid #e2e9f7}input{flex:1;min-width:0;border:1px solid #c5d3ef;border-radius:15px;padding:14px;font-size:16px;background:#fff}.send{border:0;border-radius:15px;background:linear-gradient(125deg,#0da5a0,#4385d5);color:#fff;padding:12px 23px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px #267cba45}.footer{text-align:center;padding:4px 15px 19px;color:#667795;font-size:12px}
+@media(hover:hover) and (pointer:fine){.buttons button:hover{transform:translateY(-5px);filter:saturate(1.16);box-shadow:0 15px 0 var(--edge),0 25px 30px #3850a936}}
+@media(max-width:520px){.wrap{padding:8px 8px 25px}.buttons{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:15px}.buttons button{font-size:13px;min-height:105px;padding:13px 7px}.header{padding:25px 14px}.inputRow{padding:12px;gap:7px}.send{padding:11px 12px}.msg{max-width:95%}}
+@media(prefers-reduced-motion:reduce){.buttons button{transition:none}}
+
+.dashboard{padding:20px 22px 5px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.dash-panel{background:linear-gradient(140deg,#fff,#f3f5ff);border:1px solid #dce5fb;border-radius:21px;padding:17px;box-shadow:0 8px 18px #314b7917}
+.dash-panel.today{background:linear-gradient(135deg,#e6fbf8,#e8f2ff)}
+.dash-panel h2{font-size:18px;margin:0 0 11px;color:#273b6e}
+.dash-panel h2 span{font-size:13px;font-weight:normal;color:#52627d}
+.dash-panel p{margin:6px 0;line-height:1.5}
+.dash-panel[hidden]{display:none}
+#achievementsGallery{display:none;padding:15px 22px}
+#achievementsGallery.open{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.achievement{border:1px solid #e0e6f2;border-radius:16px;padding:13px;background:white}
+.achievement img{width:100%;height:160px;object-fit:contain;cursor:zoom-in;background:#f6f8ff}
+.achievement p{font-size:14px;line-height:1.4}
+@media(max-width:650px){.dashboard{grid-template-columns:1fr;padding:14px}.dash-panel{padding:15px}}
 </style></head><body>
 <div class="wrap"><div class="school">КГУ «Привольная средняя школа» • 6 класс</div><div class="card">
-<div class="header"><h1>🤖 SchoolBot</h1><p>ClassBot 6 — цифровой помощник класса</p></div>
+<div class="header"><h1>✨ ClassBot 6</h1><p>Цифровой помощник классного руководителя, учащихся и родителей 6 класса</p></div>
+<section class="dashboard" aria-label="Актуальная информация">
+ <article class="dash-panel today"><h2>☀️ Сегодня <span id="todayDate"></span></h2><div id="todayBody">Загрузка информации…</div></article>
+ <article class="dash-panel" id="noticeCard" hidden><h2>📢 Объявления</h2><div id="noticeBody"></div></article>
+ <article class="dash-panel" id="valueCard" hidden><h2>🌟 Ценность недели</h2><div id="valueBody"></div></article>
+ <article class="dash-panel" id="eventCard" hidden><h2>📅 Ближайшее событие</h2><div id="eventBody"></div></article>
+</section>
+<div class="section-label">Разделы класса</div>
 <div class="buttons">
-<button type="button" onclick="showScheduleFromSheet()">📚 Расписание уроков</button>
-<button type="button" onclick="showBells()">🔔 Расписание звонков</button>
-<button type="button" onclick="showRooms()">🏫 Кабинеты</button>
-<button type="button" onclick="showEventsFromSheet()">🎉 Мероприятия</button>
-<button type="button" onclick="showHolidaysFromSheet()">🍂 Каникулы</button>
-<button type="button" onclick="showHomeworkFromSheet()">➗ Домашнее задание</button>
-<button type="button" onclick="showFAQ()">❓ Частые вопросы</button>
-<button type="button" onclick="showDutyFromSheet()">👥 Дежурство</button>
-<button type="button" onclick="showCanteenFromSheet()">🍽️ Столовая</button>
+<button type="button" onclick="showScheduleFromSheet()"><span class="emoji">📚</span>Расписание уроков</button>
+<button type="button" onclick="showBells()"><span class="emoji">🔔</span>Расписание звонков</button>
+<button type="button" onclick="showRooms()"><span class="emoji">🏫</span>Кабинеты</button>
+<button type="button" onclick="showEventsFromSheet()"><span class="emoji">🎉</span>Мероприятия</button>
+<button type="button" onclick="showHolidaysFromSheet()"><span class="emoji">🍂</span>Каникулы</button>
+<button type="button" onclick="showFAQ()"><span class="emoji">❓</span>Частые вопросы</button>
+<button type="button" onclick="showDutyFromSheet()"><span class="emoji">👥</span>Дежурство</button>
+<button type="button" onclick="showCanteenFromSheet()"><span class="emoji">🍽️</span>Столовая</button>
+<button type="button" onclick="showExtra('notices')"><span class="emoji">📢</span>Объявления</button>
+<button type="button" onclick="showExtra('calendar')"><span class="emoji">📅</span>Календарь класса</button>
+<button type="button" onclick="showExtra('birthdays')"><span class="emoji">🎁</span>Дни рождения</button>
+<button type="button" onclick="showAchievements()"><span class="emoji">🏆</span>Наши достижения</button>
+<button type="button" onclick="showExtra('values')"><span class="emoji">🌟</span>Адал азамат</button>
 </div>
-<div id="messages"><div class="msg bot">Здравствуйте! 👋 Я SchoolBot.
-Я помогу узнать расписание, время уроков, кабинеты, мероприятия, каникулы и домашнее задание по математике.
+<div id="achievementsGallery" aria-label="Галерея достижений"></div><div class="chat-title">💬 Спросить ClassBot</div><div id="messages"><div class="msg bot">Здравствуйте! 👋 Я ClassBot 6.
+Я помогу узнать расписание, кабинеты, дежурство, объявления и события класса.
 
 Нажмите на кнопку или напишите вопрос.</div></div>
 <div class="inputRow"><input id="question" placeholder="Например: Что в среду?"><button type="button" class="send" id="sendButton">Отправить</button></div>
-<div class="footer">SchoolBot работает по алгоритму. Изменяемые данные загружаются из Google Таблицы.</div>
+<div class="footer">ClassBot 6 работает по алгоритму. Изменяемые данные загружаются из Google Таблицы.</div>
 </div></div>
 <script>
 // ДАННЫЕ ДЛЯ УЧИТЕЛЯ — МЕНЯЙТЕ ИНФОРМАЦИЮ ТОЛЬКО ЗДЕСЬ
-const homework={date:"24 сентября 2026",text:"№195, №197, стр. 76"};
 const holidays="с 26 октября по 1 ноября 2026 года";
 const events=[
 "Каждую среду — кружок «Робототехника».",
@@ -84,7 +126,7 @@ const rooms=[
 
 
 // GOOGLE ТАБЛИЦА — эти ссылки менять не нужно
-const sheetUrls = {'homework': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj0yxPMyLp40OaW7cJq8jQocATxX1CSJd-UlWtwonmh9ijpWQ2yF7ltNb37YtLMYp2NZPCoQ-enyab/pub?gid=0&single=true&output=csv', 'canteen': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj0yxPMyLp40OaW7cJq8jQocATxX1CSJd-UlWtwonmh9ijpWQ2yF7ltNb37YtLMYp2NZPCoQ-enyab/pub?gid=1903644238&single=true&output=csv', 'events': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj0yxPMyLp40OaW7cJq8jQocATxX1CSJd-UlWtwonmh9ijpWQ2yF7ltNb37YtLMYp2NZPCoQ-enyab/pub?gid=1360092242&single=true&output=csv', 'duty': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj0yxPMyLp40OaW7cJq8jQocATxX1CSJd-UlWtwonmh9ijpWQ2yF7ltNb37YtLMYp2NZPCoQ-enyab/pub?gid=1429829186&single=true&output=csv', 'schedule': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj0yxPMyLp40OaW7cJq8jQocATxX1CSJd-UlWtwonmh9ijpWQ2yF7ltNb37YtLMYp2NZPCoQ-enyab/pub?gid=1065211323&single=true&output=csv', 'holidays': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj0yxPMyLp40OaW7cJq8jQocATxX1CSJd-UlWtwonmh9ijpWQ2yF7ltNb37YtLMYp2NZPCoQ-enyab/pub?gid=1530986060&single=true&output=csv'};
+const sheetUrls = {'canteen': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj0yxPMyLp40OaW7cJq8jQocATxX1CSJd-UlWtwonmh9ijpWQ2yF7ltNb37YtLMYp2NZPCoQ-enyab/pub?gid=1903644238&single=true&output=csv', 'events': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj0yxPMyLp40OaW7cJq8jQocATxX1CSJd-UlWtwonmh9ijpWQ2yF7ltNb37YtLMYp2NZPCoQ-enyab/pub?gid=1360092242&single=true&output=csv', 'duty': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj0yxPMyLp40OaW7cJq8jQocATxX1CSJd-UlWtwonmh9ijpWQ2yF7ltNb37YtLMYp2NZPCoQ-enyab/pub?gid=1429829186&single=true&output=csv', 'schedule': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj0yxPMyLp40OaW7cJq8jQocATxX1CSJd-UlWtwonmh9ijpWQ2yF7ltNb37YtLMYp2NZPCoQ-enyab/pub?gid=1065211323&single=true&output=csv', 'holidays': 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQj0yxPMyLp40OaW7cJq8jQocATxX1CSJd-UlWtwonmh9ijpWQ2yF7ltNb37YtLMYp2NZPCoQ-enyab/pub?gid=1530986060&single=true&output=csv'};
 
 // Корректный разбор CSV, включая запятые внутри меню и других ячеек
 function parseCSV(text) {
@@ -113,15 +155,6 @@ async function loadCSV(url) {
   return parseCSV(await response.text());
 }
 
-async function showHomeworkFromSheet() {
-  try {
-    const rows=await loadCSV(sheetUrls.homework);
-    const data=rows.slice(1).filter(r=>r[0]||r[1]||r[2]);
-    if(!data.length) return add("➗ В таблице пока нет домашнего задания.");
-    const r=data[data.length-1];
-    add("➗ Домашнее задание:\nДата: "+(r[0]||"—")+"\nПредмет: "+(r[1]||"—")+"\n"+(r[2]||"—"));
-  } catch(e) { add("⚠️ Не удалось загрузить ДЗ из Google Таблицы. Попробуйте обновить страницу."); }
-}
 
 async function showEventsFromSheet() {
   try {
@@ -175,26 +208,24 @@ function showBells(){add("🔔 Расписание звонков:\n"+bells.map
 function showRooms(){add("🏫 Кабинеты и учителя:\n"+rooms.map(x=>x[0]+" — "+x[1]+(x[2]?" — "+x[2]:"")).join("\n"))}
 function showEvents(){add("🎉 Мероприятия:\n• "+events.join("\n• "))}
 function showHolidays(){add("🍂 Каникулы: "+holidays+".")}
-function showHomework(){add("➗ Математика, "+homework.date+":\n"+homework.text+".")}
 function showDuty(){add("👥 Дежурство по классу:\n"+Object.keys(duty).map(d=>"• "+d[0].toUpperCase()+d.slice(1)+" — "+duty[d]).join("\n"))}
 function showCanteen(){add("🍽️ Меню столовой:\n"+Object.keys(canteen).map(d=>"• "+d[0].toUpperCase()+d.slice(1)+": "+canteen[d].menu+" ("+canteen[d].price+")").join("\n\n"))}
-function showFAQ(){add("❓ Можно спросить:\n• Что в среду?\n• Во сколько третий урок?\n• Где математика?\n• Какие мероприятия?\n• Когда каникулы?\n• Что задано по математике?\n• Кто дежурит в среду?\n• Что в столовой во вторник?\n• Сколько стоит обед в пятницу?")}
+function showFAQ(){add("❓ Можно спросить:\n• Что в среду?\n• Во сколько третий урок?\n• Где математика?\n• Какие мероприятия?\n• Когда каникулы?\n• Кто дежурит в среду?\n• Что в столовой во вторник?\n• Сколько стоит обед в пятницу?")}
 function sendQuestion(){
 const input=document.getElementById("question"),raw=input.value.trim();if(!raw)return;add(raw,"user");const q=raw.toLowerCase();input.value="";
 if(q.includes("дежур")){
-for(const day of Object.keys(duty)){if(q.includes(day)||q.includes(day.slice(0,-1))){add("👥 "+day[0].toUpperCase()+day.slice(1)+": "+duty[day]+".");return}}
+for(const day of Object.keys(duty)){if(q.includes(day)||q.includes(day.slice(0,-1))){showDutyFromSheet();return}}
 showDutyFromSheet();return}
 if(q.includes("столов")||q.includes("меню")||q.includes("обед")||q.includes("тенге")||q.includes("стоит")){
-for(const day of Object.keys(canteen)){if(q.includes(day)||q.includes(day.slice(0,-1))){add("🍽️ "+day[0].toUpperCase()+day.slice(1)+":\n"+canteen[day].menu+"\nСтоимость: "+canteen[day].price+".");return}}
+for(const day of Object.keys(canteen)){if(q.includes(day)||q.includes(day.slice(0,-1))){showCanteenFromSheet();return}}
 showCanteenFromSheet();return}
-for(const day of Object.keys(schedule)){if(q.includes(day)||q.includes(day.slice(0,-1))){add(formatDay(day));return}}
+for(const day of Object.keys(schedule)){if(q.includes(day)||q.includes(day.slice(0,-1))){showScheduleFromSheet();return}}
 const ordinal=[["перв",0],["втор",1],["трет",2],["четверт",3],["пят",4],["шест",5]];
 if(q.includes("урок")&&(q.includes("во сколько")||q.includes("время")||q.includes("звон"))){for(const [w,i] of ordinal){if(q.includes(w)){add("🔔 "+(i+1)+"-й урок: "+bells[i]+".");return}}}
 if(q.includes("звон")||q.includes("время урок")){showBells();return}
 if(q.includes("каникул")){showHolidaysFromSheet();return}
 if(q.includes("робот")){add("🤖 Кружок «Робототехника» проходит каждую среду.");return}
 if(q.includes("мероприят")||q.includes("классн")||q.includes("дубл")||q.includes("осенн")||q.includes("мой казахстан")||q.includes("труд и ответствен")){showEventsFromSheet();return}
-if(q.includes("домаш")||q.includes("дз")||q.includes("задан")){showHomeworkFromSheet();return}
 const rk=[
 ["математ","Математика — кабинет №3. Учитель: Алия Бейсенбаевна."],
 ["информ","Информатика и ИИ — кабинет №2. Учитель: Александр Валерьевич."],
@@ -209,10 +240,86 @@ const rk=[
 ["худ","Художественный труд — кабинет №9. Учитель: Нина Сергеевна."],
 ["музык","Музыка — кабинет №10, 2-й этаж. Учитель: Касымов Мухтар."]
 ];
-if(q.includes("где")||q.includes("кабинет")||q.includes("учител")||q.includes("ведёт")||q.includes("ведет")||q.includes("препода")){for(const [k,a] of rk){if(q.includes(k)){add("🏫 "+a);return}}showRooms();return}
+if(q.includes("где")||q.includes("кабинет")||q.includes("учител")||q.includes("ведёт")||q.includes("ведет")||q.includes("препода")){for(const [k,a] of rk){if(q.includes(k)){const room=rooms.find(x=>x[0].toLowerCase().includes(k));add("🏫 "+(room?room.join(" — "):a));return}}showRooms();return}
+if(q.includes("объяв")){showExtra('notices');return}
+if(q.includes("рожд")){showExtra('birthdays');return}
+if(q.includes("достижен")||q.includes("грамот")){showAchievements();return}
+if(q.includes("адал")||q.includes("ценност")||q.includes("досбол")){showExtra('values');return}
 if(q.includes("расписан")){showScheduleFromSheet();return}
-add("Я пока не знаю ответа на этот вопрос. Попробуйте спросить о расписании, звонках, кабинетах, мероприятиях, каникулах или домашнем задании по математике.");
+add("Я пока не знаю ответа на этот вопрос. Попробуйте спросить о расписании, звонках, кабинетах, мероприятиях, каникулах.");
 }
 document.getElementById("sendButton").addEventListener("click",sendQuestion);
 document.getElementById("question").addEventListener("keydown",e=>{if(e.key==="Enter")sendQuestion()});
+
+// ДОПОЛНИТЕЛЬНЫЕ ЛИСТЫ: после публикации каждого нового листа
+// вставьте CSV-ссылку вместо пустой строки. Пока ссылки пустые,
+// раздел покажет понятное сообщение, а не вымышленные сведения.
+const extraSheetUrls={
+ notices:'',      // Дата | Объявление | Показывать до
+ calendar:'',     // Дата | Событие
+ birthdays:'',    // Фамилия | Имя | День | Месяц
+ achievements:'', // Дата | Ученик/класс | Категория | Достижение | Результат | Ссылка на грамоту
+ values:''        // Начало недели | Конец недели | Ценность | Описание | Ссылка
+};
+const extraTitles={notices:'📢 Объявления',calendar:'📅 Календарь класса',birthdays:'🎁 Дни рождения',achievements:'🏆 Наши достижения',values:'🌟 Адал азамат'};
+const localNow=()=>new Date();
+const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function parseDate(value){
+ const s=String(value||'').trim();
+ let m=s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+ if(m)return validDate(+m[1],+m[2],+m[3]);
+ m=s.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+ if(m)return validDate(+m[3],+m[2],+m[1]);
+ return null;
+}
+function validDate(y,m,d){const x=new Date(y,m-1,d);return x.getFullYear()===y&&x.getMonth()===m-1&&x.getDate()===d?x:null}
+function dateActive(row,from=0,to=2){const a=parseDate(row[from]);const b=parseDate(row[to]);const n=dayKey(localNow());return (!a||dayKey(a)<=n)&&(!b||dayKey(b)>=n)}
+function elText(id,lines){const node=document.getElementById(id);node.replaceChildren();for(const line of lines){const p=document.createElement('p');p.textContent=line;node.appendChild(p)}}
+async function extraRows(key){if(!extraSheetUrls[key])return null;const rows=await loadCSV(extraSheetUrls[key]);return rows.slice(1).filter(r=>r.some(v=>String(v||'').trim()))}
+function dateLabel(d){return d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});}
+async function showExtra(key){
+ const title=extraTitles[key];
+ if(!extraSheetUrls[key]){add(title+'\nРаздел подготовлен. Чтобы показывать данные, добавьте лист в Google Таблицу и его опубликованную CSV-ссылку в код.');return}
+ try{
+  const rows=await extraRows(key);let lines=[];
+  if(key==='notices')lines=rows.filter(r=>dateActive(r)).map(r=>`${r[0]||''} — ${r[1]||''}`);
+  else if(key==='birthdays')lines=rows.map(r=>`${r[2]||'?'} / ${r[3]||'?'} — ${r[0]||''} ${r[1]||''}`);
+  else if(key==='values')lines=rows.map(r=>`${r[0]||''} – ${r[1]||''}: ${r[2]||''}. ${r[3]||''}`);
+  else lines=rows.map(r=>`${r[0]||''} — ${r[1]||''}`);
+  add(title+'\n'+(lines.length?lines.join('\n\n'):'Пока нет записей.'));
+ }catch(e){add('⚠️ Не удалось загрузить раздел «'+title+'». Проверьте публикацию листа.');}
+}
+function normalizeImageUrl(value){
+ const s=String(value||'').trim();
+ try{const u=new URL(s);if(u.protocol!=='https:')return null;
+  if(u.hostname==='drive.google.com'){
+    const m=u.pathname.match(/\/file\/d\/([\w-]+)/);if(m)return 'https://drive.google.com/thumbnail?id='+encodeURIComponent(m[1])+'&sz=w1200';
+  }
+  return u.href;
+ }catch{return null}
+}
+async function showAchievements(){
+ const gallery=document.getElementById('achievementsGallery');gallery.replaceChildren();gallery.classList.remove('open');
+ if(!extraSheetUrls.achievements){add('🏆 Достижения: подключите лист «Достижения» к Google Таблице. После этого здесь появятся грамоты.');return}
+ try{const rows=await extraRows('achievements');if(!rows.length){add('🏆 Пока нет достижений.');return}
+  for(const r of rows){const card=document.createElement('article');card.className='achievement';const name=document.createElement('strong');name.textContent=r[1]||'Достижение класса';card.appendChild(name);
+   const imgurl=normalizeImageUrl(r[5]);if(imgurl){const link=document.createElement('a');link.href=imgurl;link.target='_blank';link.rel='noopener noreferrer';const img=document.createElement('img');img.src=imgurl;img.alt='Грамота: '+(r[1]||'достижение');img.loading='lazy';link.appendChild(img);card.appendChild(link)}
+   const p=document.createElement('p');p.textContent=[r[0],r[2],r[3],r[4]].filter(Boolean).join(' · ');card.appendChild(p);gallery.appendChild(card)}
+  gallery.classList.add('open');gallery.scrollIntoView({behavior:'smooth',block:'nearest'});
+ }catch(e){add('⚠️ Не удалось загрузить достижения. Проверьте ссылку на лист и доступность изображений.')}
+}
+async function loadToday(){
+ const now=localNow(), today=dayKey(now), weekdays=['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+ document.getElementById('todayDate').textContent=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'});
+ const lines=[];
+ try{const rows=(await loadCSV(sheetUrls.schedule)).slice(1);const lessons=rows.filter(r=>String(r[0]||'').toLowerCase().trim()===weekdays[now.getDay()]);if(lessons.length)lines.push('📚 Уроков: '+lessons.length)}catch(e){}
+ try{const rows=(await loadCSV(sheetUrls.duty)).slice(1);const duty=rows.find(r=>String(r[0]||'').toLowerCase().trim()===weekdays[now.getDay()]);if(duty&&duty[1])lines.push('👥 Дежурные: '+duty[1])}catch(e){}
+ if(extraSheetUrls.birthdays)try{const rows=await extraRows('birthdays');const names=rows.filter(r=>+r[2]===now.getDate()&&+r[3]===now.getMonth()+1).map(r=>[r[1],r[0]].filter(Boolean).join(' '));if(names.length)lines.push('🎂 С днём рождения: '+names.join(', ')+'!')}catch(e){}
+ elText('todayBody',lines.length?lines:['На сегодня нет новых записей.']);
+ if(extraSheetUrls.notices)try{const rows=await extraRows('notices');const active=rows.filter(r=>dateActive(r)).map(r=>r[1]).filter(Boolean);if(active.length){elText('noticeBody',active.slice(0,3));document.getElementById('noticeCard').hidden=false}}catch(e){}
+ if(extraSheetUrls.values)try{const rows=await extraRows('values');const r=rows.find(r=>dateActive(r,0,1));if(r){elText('valueBody',[r[2],r[3]].filter(Boolean));document.getElementById('valueCard').hidden=false}}catch(e){}
+ if(extraSheetUrls.calendar)try{const rows=await extraRows('calendar');const future=rows.map(r=>({r,d:parseDate(r[0])})).filter(x=>x.d&&dayKey(x.d)>=today).sort((a,b)=>a.d-b.d);if(future.length){elText('eventBody',[dateLabel(future[0].d)+' — '+future[0].r[1]]);document.getElementById('eventCard').hidden=false}}catch(e){}
+}
+loadToday();
+
 </script></body></html>
